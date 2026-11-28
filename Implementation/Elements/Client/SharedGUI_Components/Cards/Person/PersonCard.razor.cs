@@ -42,22 +42,19 @@ public partial class PersonCard :
   /* ━━━ Events Handling ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
   private async System.Threading.Tasks.Task onClickRootElement()
   {
-    if (this.onRootElementClickedEventHandler.HasDelegate)
+    try
     {
-      try
-      {
-        await this.onRootElementClickedEventHandler.InvokeAsync(this.targetPerson);
-      }
-      catch (Exception exception)
-      {
-        
-        #if DEBUG
-          System.Diagnostics.Debug.WriteLine(exception);
-        #endif
-        
-        throw;
-        
-      }
+      await this.onRootElementClickedEventHandler.InvokeAsync(this.targetPerson);
+    }
+    catch (Exception exception)
+    {
+      
+      #if DEBUG
+        System.Diagnostics.Debug.WriteLine(exception);
+      #endif
+      
+      throw;
+      
     }
   }
   

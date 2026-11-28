@@ -18,7 +18,7 @@ public partial class TasksFoldersList :
   public TaskCustomFolder? initiallySelectedCustomFolder { get; set; }
   
   [Microsoft.AspNetCore.Components.Parameter]
-  public Microsoft.AspNetCore.Components.EventCallback<TaskCustomFolder>? onTaskCustomFolderSelected { get; set; }
+  public Microsoft.AspNetCore.Components.EventCallback<TaskCustomFolder> onTaskCustomFolderSelected { get; set; }
   
   [Microsoft.AspNetCore.Components.Parameter(CaptureUnmatchedValues = true)]
   public Dictionary<string, object>? rootElementHTML_Attributes { get; set; }
@@ -35,7 +35,7 @@ public partial class TasksFoldersList :
   private async System.Threading.Tasks.Task onSelectFolderEventHandler(TaskCustomFolder taskCustomFolder)
   {
     this.selectedTaskCustomFolderID = taskCustomFolder.ID;
-    await this.onTaskCustomFolderSelected?.InvokeAsync(taskCustomFolder);
+    await this.onTaskCustomFolderSelected.InvokeAsync(taskCustomFolder);
   }
   
   

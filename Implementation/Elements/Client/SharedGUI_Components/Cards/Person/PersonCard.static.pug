@@ -3,18 +3,26 @@ mixin PersonCard(properties)
   -
 
     const {
+      
+      /** @type { Person } */
       person,
+      
+      /** @type { string } */
       rootElementTag = "div",
+      
+      /** @type { boolean } */
       disabled = false
+      
     } = properties;
     
     if (rootElementTag === "a") {
       throw new Error(
-        "The \"a\" could not be the root element of \"PersonCard\" component because it has the internal links while " +
-          "the nested links are not allowed by HTML5 standard."
+        "The \"a\" can not be the root element of \"PersonCard\" component because it has the internal links while " +
+            "the nested links are not allowed by HTML5 standard."
       )
     }
     
+    /** @type { string } */
     const fullName = `${ person.familyName }${ person.givenName ?? "" }`
 
 

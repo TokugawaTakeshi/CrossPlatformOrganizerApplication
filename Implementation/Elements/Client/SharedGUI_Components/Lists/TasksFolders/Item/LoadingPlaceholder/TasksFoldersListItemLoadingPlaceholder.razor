@@ -8,9 +8,8 @@
 
 
 <div
-  class=@ElementClassAttribute.Generate("TasksFoldersList-Item", this.rootElementHTML_Attributes)
+  class=@CSS_Class.AppendOneFromHTML_AttributesIfExists("TasksFoldersList-Item", rootElementHTML_Attributes)
   @attributes=@rootElementHTML_Attributes?.DeleteOnePairFromSwallowCopy("class").UpdatedDictionary
-  aria-hidden="true"
 >
 
   <div class="TasksFoldersList-Item-InteractiveLabel">

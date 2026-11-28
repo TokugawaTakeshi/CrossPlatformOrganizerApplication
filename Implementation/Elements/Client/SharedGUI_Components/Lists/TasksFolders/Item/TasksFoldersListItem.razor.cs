@@ -34,10 +34,10 @@ public partial class TasksFoldersListItem :
   
   /* ┅┅┅ Events ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
   [Microsoft.AspNetCore.Components.Parameter] 
-  public Microsoft.AspNetCore.Components.EventCallback? onInteractiveLabelClickedInViewingModeEventHandler { get; set; }
+  public Microsoft.AspNetCore.Components.EventCallback onInteractiveLabelClickedInViewingModeEventHandler { get; set; }
   
   [Microsoft.AspNetCore.Components.Parameter]
-  public Microsoft.AspNetCore.Components.EventCallback<TaskCustomFolder>? onSelectFolderEventHandler { get; set; }
+  public Microsoft.AspNetCore.Components.EventCallback<TaskCustomFolder> onSelectFolderEventHandler { get; set; }
   
   
   /* ━━━ State ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
@@ -70,11 +70,11 @@ public partial class TasksFoldersListItem :
     }
     
     
-    this.onInteractiveLabelClickedInViewingModeEventHandler?.InvokeAsync();
+    this.onInteractiveLabelClickedInViewingModeEventHandler.InvokeAsync();
 
     if (this.taskCustomFolder is not null)
     {
-      this.onSelectFolderEventHandler?.InvokeAsync(this.taskCustomFolder);
+      this.onSelectFolderEventHandler.InvokeAsync(this.taskCustomFolder);
     }
     
   }
