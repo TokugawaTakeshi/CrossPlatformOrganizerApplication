@@ -1,7 +1,7 @@
 ﻿using Client.Data.FromUser.Entities.Person;
 using Client.Resources.Localizations;
 using Client.SharedGUI_Components.Managers.Person.Localizations;
-using CommonSolution.Fundamentals;
+using CommonSolution.General;
 using CommonSolution.Restrictions;
 using FrontEndFramework.Components.Controls.RadioButtonsGroup;
 using FrontEndFramework.Components.ModalDialogs.Confirmation;

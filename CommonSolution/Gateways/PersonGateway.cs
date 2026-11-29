@@ -1,4 +1,4 @@
-﻿using CommonSolution.Fundamentals;
+﻿using CommonSolution.General;
 using Person = CommonSolution.Entities.Person;
 
 

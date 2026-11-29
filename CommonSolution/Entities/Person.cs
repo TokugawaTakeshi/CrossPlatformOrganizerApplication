@@ -1,4 +1,4 @@
-﻿using CommonSolution.Fundamentals;
+﻿using CommonSolution.General;
 
 
 namespace CommonSolution.Entities;

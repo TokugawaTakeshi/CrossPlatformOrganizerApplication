@@ -1,4 +1,4 @@
-﻿using CommonSolution.Fundamentals;
+﻿using CommonSolution.General;
 using YamatoDaiwa.Frontend.GUI_Components.Controls.Validation;
 
 

@@ -1,5 +1,5 @@
 ﻿using CommonSolution.Entities;
-using CommonSolution.Fundamentals;
+using CommonSolution.General;
 using MockDataSource.AdditionalStructures;
 using MockDataSource.Entities;
 using YamatoDaiwa.CSharpExtensions.DataMocking;

@@ -1,5 +1,5 @@
 ﻿using CommonSolution.Entities;
-using CommonSolution.Fundamentals;
+using CommonSolution.General;
 
 using RandomDataGenerator.FieldOptions;
 using RandomDataGenerator.Randomizers;

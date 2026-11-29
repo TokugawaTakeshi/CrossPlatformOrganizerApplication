@@ -1,4 +1,4 @@
-﻿using Fundamentals;
+﻿using System.Text.RegularExpressions;
 
 namespace CommonSolution.Entities.AccessControl;
 
@@ -15,9 +15,9 @@ public class User
   public static class EmailAddress
   {
     public const bool IS_REQUIRED = true;
-    public const byte MINIMAL_ONE_BYTE_CHARACTERS_COUNT = Email.MINIMAL_CHARACTERS_COUNT;
-    public const ushort MAXIMAL_ONE_BYTE_CHARACTERS_COUNT = Email.MAXIMAL_CHARACTERS_COUNT;
-    public static readonly System.Text.RegularExpressions.Regex REGULAR_EXPRESSION = Email.VALID_PATTERN;
+    public const byte MINIMAL_ONE_BYTE_CHARACTERS_COUNT = Fundamentals.EmailAddress.MINIMAL_CHARACTERS_COUNT;
+    public const ushort MAXIMAL_ONE_BYTE_CHARACTERS_COUNT = Fundamentals.EmailAddress.MAXIMAL_CHARACTERS_COUNT;
+    public static readonly System.Text.RegularExpressions.Regex REGULAR_EXPRESSION = new Regex(Fundamentals.EmailAddress.VALID_PATTERN);
   }
   
   

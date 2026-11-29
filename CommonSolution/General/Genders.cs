@@ -1,4 +1,4 @@
-﻿namespace CommonSolution.Fundamentals;
+﻿namespace CommonSolution.General;
 
 
 public enum Genders
