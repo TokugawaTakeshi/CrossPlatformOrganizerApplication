@@ -1,11 +1,12 @@
-﻿@using FrontEndFramework.Components.Controls.Buttons.HamburgerMenu
-@using Client.Services
+﻿@using Client.Services
+@using YamatoDaiwa.Frontend.GUI_Components.Controls.Buttons.HamburgerMenu
+@using YamatoDaiwa.Frontend.Helpers
 
 
 <header class="Header">
   
   <HamburgerMenuButton
-    spaceSeparatedAdditionalCSS_Classes=@($"Header-Button { hamburgerMenuButtonAdditionalCSS_Class }") 
+    class=@CSS_Class.Join("Header-Button", hamburgerMenuButtonAdditionalCSS_Class)
     onClick=@DrawerMenuService.toggleDisplaying
   />
   

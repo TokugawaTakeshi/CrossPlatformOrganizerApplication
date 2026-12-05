@@ -1,10 +1,9 @@
 ﻿using Client.Data.FromServer;
-using Client.LocalDataBase;
-
 using EntityFramework;
 using MockDataSource.Gateways;
 
 using System.Diagnostics;
+using Client.Data;
 using YamatoDaiwa.CSharpExtensions.DataMocking;
 
 

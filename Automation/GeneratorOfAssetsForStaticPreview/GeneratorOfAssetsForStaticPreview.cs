@@ -1,7 +1,7 @@
 ﻿using CommonSolution.Entities;
 using CommonSolution.Entities.Task;
 using System.Text.Json.Nodes;
-using CommonSolution.Fundamentals;
+using CommonSolution.General;
 using GeneratorOfAssetsForStaticPreview.StringResources.Pages.Person.Management;
 using GeneratorOfAssetsForStaticPreview.StringResources.Pages.Task.Management;
 using GeneratorOfAssetsForStaticPreview.StringResources.SharedGUI_Components.Controls.TasksFilteringPanel;

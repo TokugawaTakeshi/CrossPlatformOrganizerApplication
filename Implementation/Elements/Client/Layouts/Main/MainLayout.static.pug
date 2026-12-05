@@ -6,25 +6,40 @@ block Requirements
   -
     
     class MainLayout {
-      
+
+      /** 
+       * @private
+       * @type { boolean } 
+       * */
       static mustDisplayDrawer = false;
       
+      /** @return { typeof MainLayout } */
       static displayDrawer() {
         MainLayout.mustDisplayDrawer = true;
         return MainLayout;
       }
       
       
+      /** 
+       * @private
+       * @type { boolean } 
+       * */
       static mustDisplaySnackbar = false;
 
+      /** @return { typeof MainLayout } */
       static displaySnackbar() {
         MainLayout.mustDisplaySnackbar = true;
         return MainLayout;
       }
       
       
+      /** 
+       * @private
+       * @type { boolean } 
+       * */
       static mustDisplayBlockingLoadingOverlay = false;
 
+      /** @return { typeof MainLayout } */
       static displayBlockingLoadingOverlay() {
         MainLayout.mustDisplaySnackbar = true;
         return MainLayout;

@@ -1,10 +1,7 @@
 ﻿@using CommonSolution.General
-@using CommonSolution.Entities
 
 @using YamatoDaiwa.Frontend.GUI_Components.AdmonitionBlock
 @using YamatoDaiwa.Frontend.GUI_Components.Controls.Buttons.Plain;
-@using FrontEndFramework.Components.Controls.RadioButtonsGroup
-@using FrontEndFramework.Components.Controls.FilesUploader
 @using FrontEndFramework.Helpers
 
 @using FrontEndFramework.SVG_Icons.FloppyDisk
@@ -13,12 +10,16 @@
 @using FrontEndFramework.SVG_Icons.TrashCan
 @using FrontEndFramework.SVG_Icons.MultiplicationSign
 
-@using Utils
+@using YamatoDaiwa.CSharpExtensions
 @using YamatoDaiwa.CSharpExtensions.OfficialLocalizations.Japanese
 @using YamatoDaiwa.Frontend.GUI_Components.Controls.Validatables.TextBox
+@using YamatoDaiwa.Frontend.Helpers
 
 
-<div class="PersonManager @rootElementModifierCSS_Class">
+<div 
+  class=@ElementClassAttribute.Generate("PersonManager", rootElementHTML_Attributes)
+  @attributes=@rootElementHTML_Attributes?.DeleteOnePairFromSwallowCopy("class").UpdatedDictionary
+>
   
   <div 
     class="PersonManager-Heading"
@@ -31,9 +32,9 @@
   @if (targetPerson is null && !String.IsNullOrEmpty(activationGuidance))
   {
     <AdmonitionBlock
-      rootElementModifierCSS_Class="PersonManager-Guidance"
+      class="PersonManager-Guidance"
       decorativeVariation=@AdmonitionBlock.StandardDecorativeVariations.guidance
-      hasPrependedSVG_Icon
+      hasDefaultSVG_Icon
     >
       <p>@(activationGuidance)</p>
     </AdmonitionBlock>
@@ -50,7 +51,7 @@
         onClick=@beginPersonEditing
       >
         <PrependedSVG_Icon>
-          <PencilIcon__Filled rootElementModifierCSS_Class="Button--YDF-SVG_Icon" />  
+          <PencilIcon__Filled class="Button--YDF-SVG_Icon" />  
         </PrependedSVG_Icon>
       </Button>
     }
@@ -61,7 +62,7 @@
       onClick=@displayPersonDeletingConfirmationDialog
     >
       <PrependedSVG_Icon>
-        <TrashCan__Filled rootElementModifierCSS_Class="Button--YDF-SVG_Icon" />  
+        <TrashCan__Filled class="Button--YDF-SVG_Icon" />  
       </PrependedSVG_Icon>
     </Button>
     
@@ -72,7 +73,7 @@
         onClick=@utilizePersonEditing
       >
         <PrependedSVG_Icon>
-          <MultiplicationSignIcon rootElementModifierCSS_Class="Button--YDF-SVG_Icon" />  
+          <MultiplicationSignIcon class="Button--YDF-SVG_Icon" />  
         </PrependedSVG_Icon>
       </Button> 
     }
@@ -197,7 +198,7 @@
           payload=@personControlsPayload.familyName
           validityHighlightingActivationMode=@validityHighlightingActivationMode
           @ref=@familyNameTextBox
-          spaceSeparatedAdditionalCSS_Classes="PersonManager-Control PersonManager-Control__Small"
+          class="PersonManager-Control PersonManager-Control__Small"
         />
  
         <TextBox
@@ -206,7 +207,7 @@
           payload=@personControlsPayload.givenName
           validityHighlightingActivationMode=@validityHighlightingActivationMode
           @ref=@givenNameTextBox
-          spaceSeparatedAdditionalCSS_Classes="PersonManager-Control PersonManager-Control__Small"
+          class="PersonManager-Control PersonManager-Control__Small"
         />
   
         <TextBox
@@ -215,7 +216,7 @@
           payload=@personControlsPayload.familyNameSpell
           validityHighlightingActivationMode=@validityHighlightingActivationMode
           @ref=@familyNameSpellTextBox
-          spaceSeparatedAdditionalCSS_Classes="PersonManager-Control PersonManager-Control__Small"
+          class="PersonManager-Control PersonManager-Control__Small"
         />
   
         <TextBox
@@ -224,7 +225,7 @@
           payload=@personControlsPayload.givenNameSpell
           validityHighlightingActivationMode=@validityHighlightingActivationMode
           @ref=@givenNameSpellTextBox
-          spaceSeparatedAdditionalCSS_Classes="PersonManager-Control PersonManager-Control__Small"
+          class="PersonManager-Control PersonManager-Control__Small"
         />
         
         @* <RadioButtonsGroup *@
@@ -239,7 +240,7 @@
           payload=@personControlsPayload.emailAddress
           validityHighlightingActivationMode=@validityHighlightingActivationMode
           @ref=@emailAddressTextBox
-          spaceSeparatedAdditionalCSS_Classes="PersonManager-Control"
+          class="PersonManager-Control"
         />
   
         <TextBox
@@ -248,7 +249,7 @@
           payload=@personControlsPayload.phoneNumber
           validityHighlightingActivationMode=@validityHighlightingActivationMode
           @ref=@phoneNumberTextBox
-          spaceSeparatedAdditionalCSS_Classes="PersonManager-Control"
+          class="PersonManager-Control"
         />
   
       </div>
@@ -262,7 +263,7 @@
           decorativeVariation=@Button.StandardDecorativeVariations.accented
         >
           <PrependedSVG_Icon>
-            <FloppyDiskIcon rootElementModifierCSS_Class="Button--YDF-SVG_Icon" />
+            <FloppyDiskIcon class="Button--YDF-SVG_Icon" />
           </PrependedSVG_Icon>
         </Button>
   
@@ -271,7 +272,7 @@
           onClick=@utilizePersonEditing
         >
           <PrependedSVG_Icon>
-            <MultiplicationSignIcon rootElementModifierCSS_Class="Button--YDF-SVG_Icon" />
+            <MultiplicationSignIcon class="Button--YDF-SVG_Icon" />
           </PrependedSVG_Icon>
         </Button>
   

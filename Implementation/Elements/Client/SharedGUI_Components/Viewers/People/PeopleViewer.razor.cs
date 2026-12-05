@@ -6,15 +6,18 @@ using CommonSolution.Restrictions;
 namespace Client.SharedGUI_Components.Viewers.People;
 
 
-public partial class PeopleViewer : Microsoft.AspNetCore.Components.ComponentBase 
+public partial class PeopleViewer : 
+    Microsoft.AspNetCore.Components.ComponentBase,
+    YamatoDaiwa.Frontend.GUI_Components.Abstractions.IHTML_AttributesFallthrough
 {
 
   /* ━━━ Component Parameters ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
   [Microsoft.AspNetCore.Components.Parameter]
-  public required Microsoft.AspNetCore.Components.EventCallback<string> onClickPersonAddingButtonEventHandler { get; set; }
+  public required Microsoft.AspNetCore.Components.EventCallback<string> 
+      onClickPersonAddingButtonEventHandler { get; set; }
   
-  [Microsoft.AspNetCore.Components.Parameter] 
-  public string? spaceSeparatedAdditionalCSS_Classes { get; set; }
+  [Microsoft.AspNetCore.Components.Parameter(CaptureUnmatchedValues = true)]
+  public Dictionary<string, object>? rootElementHTML_Attributes { get; set; }
   
   
   /* ━━━ Fields ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
@@ -36,14 +39,14 @@ public partial class PeopleViewer : Microsoft.AspNetCore.Components.ComponentBas
   
   
   /* ━━━ Actions Handling ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-  /* ─── Person Selecting ─────────────────────────────────────────────────────────────────────────────────────────── */
+  /* ┅┅┅ Person Selecting ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
   private void onSelectPerson(CommonSolution.Entities.Person targetPerson)
   {
     PeopleSharedState.currentlySelectedPerson = targetPerson;
   }
 
-  
-  /* ─── People Retrieving ────────────────────────────────────────────────────────────────────────────────────────── */
+
+  /* ┅┅┅ People Retrieving ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
   private async System.Threading.Tasks.Task onNewPersonSearchingRequestByFullOrPartialNameOrItsSpellHasBeenEmitted(
     string? newPersonSearchingRequestByFullOrPartialNameOrItsSpell
   ) 
@@ -62,13 +65,13 @@ public partial class PeopleViewer : Microsoft.AspNetCore.Components.ComponentBas
     await PeopleSharedState.retrievePeopleSelection();
   }
   
-  private async void onClickFilteringResettingButton()
+  private async System.Threading.Tasks.Task onClickFilteringResettingButton()
   {
     await PeopleSharedState.retrievePeopleSelection(mustResetSearchingByFullOrPartialNameOrItsSpell: true);
   }
   
   
-  /* ─── Adding of New Task ───────────────────────────────────────────────────────────────────────────────────────── */
+  /* ┅┅┅ Adding of New Task ┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅┅ */
   private System.Threading.Tasks.Task onClickPersonAddingButton()
   {
     return this.onClickPersonAddingButtonEventHandler.InvokeAsync(null);

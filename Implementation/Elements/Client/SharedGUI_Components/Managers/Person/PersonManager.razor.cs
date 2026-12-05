@@ -11,7 +11,9 @@ using YamatoDaiwa.Frontend.GUI_Components.Controls.Validation;
 namespace Client.SharedGUI_Components.Managers.Person;
 
 
-public partial class PersonManager : Microsoft.AspNetCore.Components.ComponentBase
+public partial class PersonManager : 
+    Microsoft.AspNetCore.Components.ComponentBase,
+    YamatoDaiwa.Frontend.GUI_Components.Abstractions.IHTML_AttributesFallthrough
 {
 
   /* ━━━ Component parameters ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
@@ -40,12 +42,12 @@ public partial class PersonManager : Microsoft.AspNetCore.Components.ComponentBa
   [Microsoft.AspNetCore.Components.EditorRequired]
   public required string activationGuidance { get; set; }
   
-  [Microsoft.AspNetCore.Components.Parameter] 
-  public string? rootElementModifierCSS_Class { get; set; }
+  [Microsoft.AspNetCore.Components.Parameter(CaptureUnmatchedValues = true)]
+  public Dictionary<string, object>? rootElementHTML_Attributes { get; set; }
 
   
   /* ━━━ Fields ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-  private (
+  private readonly (
     YamatoDaiwa.Frontend.GUI_Components.Controls.Validatables.ValidatableControl.Payload familyName, 
     YamatoDaiwa.Frontend.GUI_Components.Controls.Validatables.ValidatableControl.Payload givenName, 
     YamatoDaiwa.Frontend.GUI_Components.Controls.Validatables.ValidatableControl.Payload familyNameSpell, 
@@ -74,7 +76,7 @@ public partial class PersonManager : Microsoft.AspNetCore.Components.ComponentBa
   private bool isEditingMode => !this.isViewingMode;
   
   private readonly string ID = PersonManager.generateComponentID();
-  private string HEADING_ID;
+  private readonly string HEADING_ID;
   
   private readonly PersonManagerLocalization localization = 
       ClientConfigurationRepresentative.GetBCP_47_Tag_OfSupportedLocale() switch
@@ -142,12 +144,12 @@ public partial class PersonManager : Microsoft.AspNetCore.Components.ComponentBa
       new RadioButtonsGroup.SelectingOption
       {
         label = this.localization.controls.gender.optionsLabels.male,
-        key = Genders.Male.ToString()
+        key = nameof(Genders.Male)
       },
-      new RadioButtonsGroup.SelectingOption()
+      new RadioButtonsGroup.SelectingOption
       {
         label = this.localization.controls.gender.optionsLabels.female,
-        key = Genders.Female.ToString()
+        key = nameof(Genders.Female)
       }
     ];
     
@@ -198,16 +200,16 @@ public partial class PersonManager : Microsoft.AspNetCore.Components.ComponentBa
   private void displayPersonDeletingConfirmationDialog()
   {
     ConfirmationModalDialogService.displayModalDialog(
-      new ConfirmationModalDialog.Options()
+      new ConfirmationModalDialog.Options
       {
         title = this.localization.personDeletingConfirmationModalDialog.title,
         question = this.localization.personDeletingConfirmationModalDialog.question,
-        onConfirmationButtonClickedEventHandler = this.deletePerson
+        onConfirmationButtonClickedEventHandler = () => this.deletePerson()
       }  
     );
   }
 
-  private async void onClickPersonDataSavingButton()
+  private async System.Threading.Tasks.Task onClickPersonDataSavingButton()
   {
 
     if (ValidatableControlsGroup.HasInvalidInputs(this.personControlsPayload))
@@ -254,7 +256,7 @@ public partial class PersonManager : Microsoft.AspNetCore.Components.ComponentBa
     
   }
 
-  private async void deletePerson()
+  private async System.Threading.Tasks.Task deletePerson()
   {
 
     if (this.targetPerson is null)

@@ -1,10 +1,30 @@
 ﻿extends ../../Layouts/Main/MainLayout.pug
 
 
-block Data
+block Requirements
+
+  include ../../../StaticPreview/_Requirements.pug
+  
 
   -
-    
+
+    /** 
+    * @type {
+    *   Readonly<{
+    *     [
+    *       keys in 
+    *         "monthOverview" |
+    *         "dayOverview"
+    *     ]: 
+    *         Readonly<{
+    *           tabHTML_ID: string;
+    *           panelHTML_ID: string;
+    *           isInitiallySelected: boolean;
+    *           label: string;
+    *         }>
+    *   }>
+    * } 
+    * */    
     const tabsData = {
       
       monthOverview: {
@@ -22,11 +42,6 @@ block Data
       }
       
     };
-
-  
-block append Requirements
-
-  include ../../StaticPreview/_Requirements.pug
     
 
 block append Metadata

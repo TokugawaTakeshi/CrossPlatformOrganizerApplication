@@ -13,7 +13,7 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="10.0.6" />
-    <PackageReference Include="YamatoDaiwa.CSharpExtensions" Version="0.11.0-alpha.0" />
+    <PackageReference Include="YamatoDaiwa.CSharpExtensions" Version="11.0.0-alpha.1" />
     <PackageReference Include="YamatoDaiwa.CSharpExtensions.Localizations.Japanese" Version="0.11.0-alpha.0" />
     <Reference Include="YamatoDaiwa.Frontend">
       <HintPath>D:\WebDevelopmentProjects\InHouseDevelopment\YamatoDaiwaFrontend\AdaptationsToFrameworks\Blazor\Package\bin\Debug\net10.0\YamatoDaiwa.Frontend.dll</HintPath>
@@ -46,6 +46,8 @@
     <UpToDateCheckInput Remove="Components\LoadingIndicator\LoadingIndicator.razor" />
     <UpToDateCheckInput Remove="Components\Controls\CompoundControlShell\CompoundControlShell.razor" />
     <UpToDateCheckInput Remove="Components\Snackbar\Snackbar.razor" />
+    <UpToDateCheckInput Remove="Components\Controls\Buttons\Closing\ClosingButton.razor" />
+    <UpToDateCheckInput Remove="Components\Controls\Buttons\HamburgerMenu\HamburgerMenuButton.razor" />
   </ItemGroup>
 
 </Project>

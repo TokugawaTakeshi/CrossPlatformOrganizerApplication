@@ -1,6 +1,5 @@
 ﻿using Client.Services;
 
-
 namespace Client.Layouts.Main;
 
 
@@ -12,10 +11,4 @@ public partial class MainLayout : Microsoft.AspNetCore.Components.LayoutComponen
     DrawerMenuService.onStateChanged += base.StateHasChanged;
   }
 
-
-  protected void onClickDrawerClosingButton()
-  {
-    DrawerMenuService.toggleDisplaying();
-  }
-  
 }

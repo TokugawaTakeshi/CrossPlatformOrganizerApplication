@@ -3,9 +3,9 @@
 @using Client.SharedGUI_Components.OnePerPage.NavigationMenu
 
 @using Microsoft.AspNetCore.Components.Sections
-@using FrontEndFramework.Components.Controls.Buttons.Closing
 @using FrontEndFramework.Components.ModalDialogs.Confirmation
 @using YamatoDaiwa.Frontend.GUI_Components.BlockingLoadingOverlay
+@using YamatoDaiwa.Frontend.GUI_Components.Controls.Buttons.Closing
 @using YamatoDaiwa.Frontend.GUI_Components.Snackbar
 
 
@@ -15,7 +15,7 @@
 <div class="MainLayout">
   
   <div class="MainLayout-UpperFixedContentSlot">
-    <Header rootElementModifierCSS_Class="MainLayout-HamburgerMenuButton" />
+    <Header hamburgerMenuButtonAdditionalCSS_Class="MainLayout-HamburgerMenuButton" />
   </div>
   
   <div class="MainLayout-Sidebar">
@@ -32,8 +32,8 @@
       <div class="MainLayout-Drawer">
         <NavigationMenu /> 
         <ClosingButton
-          rootElementModifierCSS_Class="MainLayout-ClosingDrawerButton"
-          onClick=@onClickDrawerClosingButton 
+          class="MainLayout-ClosingDrawerButton"
+          onClick=@DrawerMenuService.toggleDisplaying 
         />
       </div>
     </div> 

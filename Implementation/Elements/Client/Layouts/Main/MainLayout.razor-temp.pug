@@ -1,0 +1,51 @@
+﻿include ../../node_modules/razor-by-pug/Mixins.pug
+
++using([
+  "Client.Services",
+  "Client.SharedGUI_Components.OnePerPage.Header",
+  "Client.SharedGUI_Components.OnePerPage.NavigationMenu",
+  "Microsoft.AspNetCore.Components.Sections",
+  "FrontEndFramework.Components.ModalDialogs.Confirmation",
+  "YamatoDaiwa.Frontend.GUI_Components.BlockingLoadingOverlay",
+  "YamatoDaiwa.Frontend.GUI_Components.Controls.Buttons.Closing",
+  "YamatoDaiwa.Frontend.GUI_Components.Snackbar"
+])
+
++inherits("LayoutComponentBase")
+
+
+.MainLayout
+
+  .MainLayout-UpperFixedContentSlot
+  
+    Header(hamburgerMenuButtonAdditionalCSS_Class="MainLayout-HamburgerMenuButton")
+    
+  .MainLayout-Sidebar 
+  
+    NavigationMenu
+    
+  
+  main.MainLayout-SpecificContent
+  
+    +Body
+    
+    
+  +if("DrawerMenuService.isDrawerDisplaying")
+  
+    .MainLayout-DrawerOverlay
+    
+      .MainLayout-Drawer
+      
+        NavigationMenu
+        
+        ClosingButton.MainLayout-ClosingDrawerButton(
+          onClick="@DrawerMenuService.toggleDisplaying" 
+        )
+        
+  Snackbar
+  BlockingLoadingOverlay
+  ConfirmationModalDialog
+  
+  SectionOutlet(
+    SectionName="FloatingAndFixedContent"
+  )

@@ -9,9 +9,14 @@
 @using YamatoDaiwa.Frontend.GUI_Components.Controls.Buttons.Plain;
 @using FrontEndFramework.Components.Controls.SearchBox
 @using FrontEndFramework.SVG_Icons.Person
+@using YamatoDaiwa.CSharpExtensions
+@using YamatoDaiwa.Frontend.Helpers
 
 
-<div class="PeopleViewer @spaceSeparatedAdditionalCSS_Classes">
+<div
+  class=@ElementClassAttribute.Generate("PeopleViewer", rootElementHTML_Attributes)
+  @attributes=@rootElementHTML_Attributes?.DeleteOnePairFromSwallowCopy("class").UpdatedDictionary
+>
 
   <div class="PeopleViewer-TopActionBar">
   
@@ -21,16 +26,16 @@
       mustSynchronizeDisplayingSearchRequestWith=@PeopleSharedState.searchingByFullOrPartialNameOrItsSpell
       onNewSearchRequestEventHandler=@onNewPersonSearchingRequestByFullOrPartialNameOrItsSpellHasBeenEmitted
       disabled=@mustDisableSearchBox
-      spaceSeparatedAdditionalCSS_Classes="PeopleViewer-TopActionBar-SearchBox"
+      class="PeopleViewer-TopActionBar-SearchBox"
     />
     
     <Button
       label=@localization.buttons.personAdding.label
       onClick=@onClickPersonAddingButton
-      rootElementModifierCSS_Class="PeopleViewer-TopActionBar-ButtonForWideContainers"
+      class="PeopleViewer-TopActionBar-ButtonForWideContainers"
     >
       <PrependedSVG_Icon>
-        <PersonIcon__Plus rootElementModifierCSS_Class="Button--YDF-SVG_Icon" />  
+        <PersonIcon__Plus class="Button--YDF-SVG_Icon" />  
       </PrependedSVG_Icon>
     </Button>
     
@@ -52,8 +57,8 @@
     <AdmonitionBlock
       title=@localization.errors.peopleRetrieving.title
       decorativeVariation=@AdmonitionBlock.StandardDecorativeVariations.error
-      hasPrependedSVG_Icon
-      rootElementModifierCSS_Class="TasksManager-AdmonitionBlock"
+      hasDefaultSVG_Icon
+      class="TasksManager-AdmonitionBlock"
     >
 
       <p>@(localization.errors.peopleRetrieving.description)</p>
@@ -61,7 +66,7 @@
       <Button
         label=@localization.buttons.retryingOfDataRetrieving.label
         onClick=@onClickPeopleSelectionRetrievingRetryingButton
-        rootElementModifierCSS_Class="AdmonitionBlock--YDF-CenteredButton"
+        class="AdmonitionBlock--YDF-CenteredButton"
       />
       
     </AdmonitionBlock>
@@ -71,8 +76,8 @@
   {
     <AdmonitionBlock
       decorativeVariation=@AdmonitionBlock.StandardDecorativeVariations.guidance
-      hasPrependedSVG_Icon
-      rootElementModifierCSS_Class="TasksManager-AdmonitionBlock"
+      hasDefaultSVG_Icon
+      class="TasksManager-AdmonitionBlock"
     >
 
       <p>@(localization.guidances.noItemsAvailable)</p>
@@ -80,7 +85,7 @@
       <Button
         label=@localization.buttons.immediateAddingOfFirstPerson.label
         onClick=@onClickPersonAddingButton
-        rootElementModifierCSS_Class="AdmonitionBlock--YDF-CenteredButton"
+        class="AdmonitionBlock--YDF-CenteredButton"
       />
       
     </AdmonitionBlock>
@@ -90,8 +95,8 @@
   {
     <AdmonitionBlock
       decorativeVariation=@AdmonitionBlock.StandardDecorativeVariations.guidance
-      hasPrependedSVG_Icon
-      rootElementModifierCSS_Class="TasksManager-AdmonitionBlock"
+      hasDefaultSVG_Icon
+      class="TasksManager-AdmonitionBlock"
     >
 
       <p>@(localization.guidances.noItemsFound)</p>
@@ -99,7 +104,7 @@
       <Button
         label=@localization.buttons.resettingOfFiltering.label
         onClick=@onClickFilteringResettingButton
-        rootElementModifierCSS_Class="AdmonitionBlock--YDF-CenteredButton"
+        class="AdmonitionBlock--YDF-CenteredButton"
       />
       
     </AdmonitionBlock>
@@ -126,7 +131,7 @@
       onClick=@onClickPersonAddingButton
     >
       <PrependedSVG_Icon>
-        <PersonIcon__Plus rootElementModifierCSS_Class="Button--YDF-SVG_Icon" />  
+        <PersonIcon__Plus class="Button--YDF-SVG_Icon" />  
       </PrependedSVG_Icon>
     </Button>
   
