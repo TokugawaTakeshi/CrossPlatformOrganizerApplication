@@ -24,30 +24,4 @@
     <ProjectReference Include="..\Utils\Utils.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <AdditionalFiles Include="Components\Controls\RadioButton\RadioButton.razor" />
-    <AdditionalFiles Include="Components\Controls\SearchBox\SearchBox.razor" />
-    <AdditionalFiles Include="Components\Controls\FilesUploader\FilesUploader.razor" />
-    <AdditionalFiles Include="Components\ModalDialogs\Common\ModalDialog.razor" />
-    <AdditionalFiles Include="SVG_Icons\Calendar\CalendarIcon__Date.razor" />
-    <AdditionalFiles Include="SVG_Icons\Calendar\CalendarIcon__Time.razor" />
-    <AdditionalFiles Include="SVG_Icons\Checkbox\CheckboxIcon__Checked.razor" />
-    <AdditionalFiles Include="SVG_Icons\Folder\FolderIcon__Filled.razor" />
-    <AdditionalFiles Include="SVG_Icons\Inbox\InboxIcon.razor" />
-    <AdditionalFiles Include="SVG_Icons\MultiplicationSign\MultiplicationSignIcon__Boxed__Filled.razor" />
-    <AdditionalFiles Include="SVG_Icons\Timeline\TimelineIcon.razor" />
-    <AdditionalFiles Include="SVG_Icons\Triangle\Triangle__Downward__Filled.razor" />
-
-  </ItemGroup>
-
-  <ItemGroup>
-    <UpToDateCheckInput Remove="SVG_Icons\ExclamationMark\ExclamationMarkIcon__Circled__Filled.razor" />
-    <UpToDateCheckInput Remove="SVG_Icons\ExclamationMark\ExclamationMarkIcon__Triangled__Filled.razor" />
-    <UpToDateCheckInput Remove="Components\LoadingIndicator\LoadingIndicator.razor" />
-    <UpToDateCheckInput Remove="Components\Controls\CompoundControlShell\CompoundControlShell.razor" />
-    <UpToDateCheckInput Remove="Components\Snackbar\Snackbar.razor" />
-    <UpToDateCheckInput Remove="Components\Controls\Buttons\Closing\ClosingButton.razor" />
-    <UpToDateCheckInput Remove="Components\Controls\Buttons\HamburgerMenu\HamburgerMenuButton.razor" />
-  </ItemGroup>
-
 </Project>

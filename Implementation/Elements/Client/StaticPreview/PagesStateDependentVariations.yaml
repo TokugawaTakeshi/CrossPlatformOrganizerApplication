@@ -1,4 +1,4 @@
-Pages/Task/Management/TasksManagementPage:
+Pages/Task/Management/TasksManagementPage.static:
 
   $stateObjectTypeVariableName: "$tasksManagementPageStatesSimulations"
 
@@ -10,7 +10,7 @@ Pages/Task/Management/TasksManagementPage:
     __NoSearchResults: { noSearchResults: true }
 
 
-Pages/Person/Management/PeopleManagementPage:
+Pages/Person/Management/PeopleManagementPage.static:
 
   $stateObjectTypeVariableName: "$peopleManagementPageStatesSimulations"
 
