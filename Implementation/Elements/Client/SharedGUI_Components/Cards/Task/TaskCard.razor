@@ -1,0 +1,75 @@
+﻿@using YamatoDaiwa.Frontend.GUI_Components.Badge
+@using FrontEndFramework.SVG_Icons.Checkbox
+@using FrontEndFramework.SVG_Icons.Calendar
+@using YamatoDaiwa.CSharpExtensions
+@using YamatoDaiwa.Frontend.Helpers
+
+
+<DynamicTag
+  name=@rootElementTag
+  class=@composeClassAttributeValueForRootElement("TaskCard")
+  tabindex="0"
+  onclick=@onClickRootElement
+  @attributes=@rootElementHTML_Attributes?.DeleteOnePairFromSwallowCopy("class").UpdatedDictionary
+>
+
+  <span
+    class="TaskCard-Checkbox"
+    role="checkbox"
+    tabindex="0"
+    aria-checked=@targetTask.isCompleted
+    @onclick:stopPropagation
+    @onclick=@onClickCheckbox
+  >
+
+    @if (targetTask.isCompleted)
+    {
+      <CheckboxIcon__Checked class="TaskCard-Checkbox-Icon" />
+    }
+    else
+    {
+      <CheckboxIcon__Unchecked class="TaskCard-Checkbox-Icon" />
+    }
+
+  </span>
+
+  <div class="TaskCard-Title">@(targetTask.title)</div>
+
+  @if (hasAtLeastOneBadge)
+  {
+    <div class="TaskCard-BadgesFlow">
+      
+      @if (dateTimeBadgeLabel is not null)
+      {
+        <Badge
+          keyLabel=@localization.badges.dateTime
+          valueLabel=@dateTimeBadgeLabel
+          decorativeVariation=@YamatoDaiwa.Frontend.GUI_Components.Badge.Badge.StandardDecorativeVariations.veryCatchyBright
+        >
+          <PrependedSVG_Icon>
+            <CalendarIcon__Time class="Badge--YDF-SVG_Icon"/>
+          </PrependedSVG_Icon>
+        </Badge>  
+      }
+      
+      @if (dateBadgeLabel is not null)
+      {
+        <Badge
+          keyLabel=@localization.badges.date
+          valueLabel=@dateBadgeLabel
+          decorativeVariation=@YamatoDaiwa.Frontend.GUI_Components.Badge.Badge.StandardDecorativeVariations.catchyBright>
+          <PrependedSVG_Icon>
+            <CalendarIcon__Date class="Badge--YDF-SVG_Icon"/>
+          </PrependedSVG_Icon>
+        </Badge>  
+      }
+      
+    </div> 
+  }
+  
+  @if (!String.IsNullOrEmpty(targetTask.description))
+  {
+    <div class="TaskCard-Description">@(targetTask.description)</div>
+  }
+
+</DynamicTag>

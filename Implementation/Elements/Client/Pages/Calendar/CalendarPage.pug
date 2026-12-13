@@ -1,71 +1,76 @@
 ﻿extends ../../Layouts/Main/MainLayout.pug
 
-block Data
+
+block Requirements
+
+  include ../../../StaticPreview/_Requirements.pug
+  
 
   -
+
+    /** 
+    * @type {
+    *   Readonly<{
+    *     [
+    *       keys in 
+    *         "monthOverview" |
+    *         "dayOverview"
+    *     ]: 
+    *         Readonly<{
+    *           tabHTML_ID: string;
+    *           panelHTML_ID: string;
+    *           isInitiallySelected: boolean;
+    *           label: string;
+    *         }>
+    *   }>
+    * } 
+    * */    
     const tabsData = {
       
       monthOverview: {
         tabHTML_ID: "MONTH_OVERVIEW--TAB",
         panelHTML_ID: "MONTH_OVERVIEW--TAB_PANEL",
-        isInitiallySelected: true,
-        label: "月"
-      },
-      weekOverview: {
-        tabHTML_ID: "WEEK_OVERVIEW--TAB",
-        panelHTML_ID: "WEEK_OVERVIEW--TAB_PANEL",
         isInitiallySelected: false,
-        label: "週"
+        label: "Month"
       },
+
       dayOverview: {
         tabHTML_ID: "DAY_OVERVIEW--TAB",
         panelHTML_ID: "DAY_OVERVIEW--TAB_PANEL",
-        isInitiallySelected: false,
-        label: "日"
+        isInitiallySelected: true,
+        label: "Day"
       }
       
     };
-
+    
 
 block append Metadata
 
   -
 
-    HTML_PAGE_LANGUAGE = "ja";
-    HTML_PAGE_TITLE = "日読み ｜ やまとダイワ几帳面さ";
+    RegularWebPageTemplate__YDF.configure({
+      metadata: {
+        title: "Tasks management — Experimental CSharp Application",
+        locale: $$HTML_TAG_LANG_ATTRIBUTE_VALUE
+      },
+      stylesSheetsURIs: [ "@Shared/Primer", "@ExternalSharedGUI_Components", "@Shared/Internals" ]
+    });
 
-    styleSheetsURIs = [ "@All/Primer", "@All/ExternalComponents", "@All/Internals" ];
-
-
-block append Requirements
-
-  include ../../StaticPreview/_Requirements.pug
+    YDF.RoutingEmulator.setCurrentRoute("calendar");
 
 
 block append SpecificContent
 
-  .CalendarPage-SpecificContent.MainLayout-SpecificContentFillingElement
+  .CalendarPage-SpecificContent.MainLayout-VerticallyFillingSpecificContentDescendant
     
-    +TabsList--YDF({ accessibilityGuidance: "日読みの表示を選択する" }).CalendarPage-TabsList
+    +TabsList--YDF({ accessibilityGuidance: "Select View" }).CalendarPage-TabsList
       +Tab--YDF(tabsData.monthOverview)
-      +Tab--YDF(tabsData.weekOverview)
       +Tab--YDF(tabsData.dayOverview)
       
     +TabPanel--YDF(tabsData.monthOverview).CalendarPage-TabPanel
 
-      +MonthViewer().CalendarPage-MonthViewer
-              
-    //- === TODO =======================================================================================================
-    +TabPanel--YDF(tabsData.weekOverview)
-    
-      //-
-        
+      +MonthViewer.CalendarPage-MonthViewer
       
-    +TabPanel--YDF(tabsData.dayOverview)
+    +TabPanel--YDF(tabsData.dayOverview).CalendarPage-TabPanel
 
-      h1.CalendarPage-SpecificContent 日付閲覧
-      h2.CalendarPage-SpecificContent 時間連想課題
-              
-      h2.CalendarPage-SpecificContent 時間に結び付ていない課題
-      
-      //- ul.CalendarPage-SpecificContent
+      +DayViewer()

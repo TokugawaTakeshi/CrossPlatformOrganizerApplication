@@ -1,5 +1,5 @@
 ﻿using CommonSolution.Entities;
-using CommonSolution.Fundamentals;
+using CommonSolution.General;
 using Microsoft.EntityFrameworkCore;
 
 

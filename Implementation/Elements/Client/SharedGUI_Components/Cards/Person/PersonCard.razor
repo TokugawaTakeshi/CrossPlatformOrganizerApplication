@@ -1,0 +1,85 @@
+@using CommonSolution.General
+
+@using YamatoDaiwa.Frontend.Helpers
+@using FrontEndFramework.Helpers
+@using FrontEndFramework.SVG_Icons.Person
+@using FrontEndFramework.SVG_Icons.Mail
+@using FrontEndFramework.SVG_Icons.Phone
+@using YamatoDaiwa.CSharpExtensions
+
+@using YamatoDaiwa.CSharpExtensions.OfficialLocalizations.Japanese
+
+
+<DynamicTag
+  name=@rootElementTag
+  class=@composeClassAttributeValueForRootElement("PersonCard")
+  tabindex="0"
+  onclick=@onClickRootElement
+  @attributes=@rootElementHTML_Attributes?.DeleteOnePairFromSwallowCopy("class").UpdatedDictionary
+>
+  
+  <div class="PersonCard-AvatarPlaceholder">
+    @switch (targetPerson.gender)
+    {
+      
+      case Genders.Male:
+      
+        <PersonIcon__Male class="PersonCard-AvatarPlaceholder-Icon"/>
+        break;
+        
+      case Genders.Female:
+      
+        <PersonIcon__Female class="PersonCard-AvatarPlaceholder-Icon"/>
+        break;
+        
+      default:
+        
+        <PersonIcon class="PersonCard-AvatarPlaceholder-Icon"/>
+        break;
+      
+    }
+  </div>
+  
+  <dl class="PersonCard-Metadata">
+    
+    <dt class="PersonCard-Metadata-Key PersonCard-Metadata-Key__VisuallyHidden">@(localization.tableHeadings.name)</dt>
+    <dd class="PersonCard-Metadata-Value PersonCard-Metadata-Value__OfficialName">@targetPerson.fullName</dd>
+    
+    <dt class="PersonCard-Metadata-Key PersonCard-Metadata-Key__VisuallyHidden">@(localization.tableHeadings.nameSpell)</dt>
+    <dd class="PersonCard-Metadata-Value PersonCard-Metadata-Value__OfficialNameSpell">@(targetPerson.fullNameSpell)</dd>
+    
+    @if (targetPerson.emailAddress is not null)
+    {
+      <dt class="PersonCard-Metadata-Key PersonCard-Metadata-Key__Email">
+        <MailIcon__Filled class="PersonCard-Metadata-Key-Icon" />
+        <span class="PersonCard-Metadata-Key-Label">@(localization.tableHeadings.emailAddress)</span>
+      </dt>
+      <dd class="PersonCard-Metadata-Value PersonCard-Metadata-Value__Email">
+        <a
+          class="PersonCard-Link"
+          href=@(AnchorElementHelper.BuildEmailLinkHrefAttributeValue(targetPerson.emailAddress))
+        >
+          @(targetPerson.emailAddress)  
+        </a>
+      </dd>
+    }
+
+    @if (targetPerson.phoneNumber__digitsOnly is not null)
+    {
+      <dt class="PersonCard-Metadata-Key PersonCard-Metadata-Key__Phone">
+        <PhoneIcon__Filled class="PersonCard-Metadata-Key-Icon" />
+        <span class="PersonCard-Metadata-Key-Label">@(localization.tableHeadings.phoneNumber)</span>
+      </dt>
+      <dd class="PersonCard-Metadata-Value PersonCard-Metadata-Value__Phone">
+        <a
+          class="PersonCard-Link"
+          href=@(AnchorElementHelper.BuildPhoneNumberLinkHrefAttributeValue(targetPerson.phoneNumber__digitsOnly))
+        >
+          @(JapanesePhoneNumber.Format(targetPerson.phoneNumber__digitsOnly))
+        </a>
+      </dd>
+    }
+    
+  </dl>
+  
+</DynamicTag>

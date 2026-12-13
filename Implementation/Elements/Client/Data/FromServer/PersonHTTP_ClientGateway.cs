@@ -4,11 +4,10 @@ using ClientAndFrontServer;
 
 using System.Text;
 using System.Text.Json;
+using ClientAndFrontServer.Transactions;
 using CommonSolution.Entities;
-using Utils;
 using YamatoDaiwa.CSharpExtensions;
 using YamatoDaiwa.CSharpExtensions.Exceptions;
-
 
 namespace Client.Data.FromServer;
 
@@ -21,54 +20,61 @@ public class PersonHTTP_ClientGateway : PersonGateway
   
   
   /* ━━━ Retrieving ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-  public override async Task<Person[]> RetrieveAll()
+  public override async System.Threading.Tasks.Task<Person[]> RetrieveAll()
   {
 
-    HttpResponseMessage response = await this.HTTP_Client.GetAsync(
-      new Uri(String.Format(PeopleTransactions.RetrievingOfAll.URN_PATH))
-    );
+    HttpResponseMessage response = 
+        await this.HTTP_Client.GetAsync(
+          String.Format(PeopleTransactions.RetrievingOfAll.URN_PATH)
+        );
 
     if (response.IsSuccessStatusCode)
     {
-      return JsonSerializer.Deserialize<Person[]>(await response.Content.ReadAsStringAsync(), this.serializerOptions)!;
-    }
-    
-    
-    throw new Exception(response.ReasonPhrase);
-    
-  }
-  
-  public override async Task<SelectionRetrieving.ResponseData> RetrieveSelection(
-    SelectionRetrieving.RequestParameters? requestParameters
-  )
-  {
-    
-    HttpResponseMessage response = await this.HTTP_Client.GetAsync(
-      URI_Builder.Build(
-        new URI_Builder.SourceData
-        {
-          origin = ClientToFrontServerConnection.ORIGIN,
-          path = PeopleTransactions.RetrievingOfSelection.URN_PATH,
-          queryParameters = new Dictionary<string, object>().
-              SetPairIfValueNotIsNull(
-                PeopleTransactions.RetrievingOfSelection.QueryParameters.searchingByFullOrPartialNameOrItsSpell, 
-                requestParameters?.SearchingByFullOrPartialNameOrItsSpell
-              )
-        }
-      )
-    );
-    
-    if (response.IsSuccessStatusCode)
-    {
-      return JsonSerializer.Deserialize<PersonGateway.SelectionRetrieving.ResponseData>(
-        await response.Content.ReadAsStringAsync(),
-        this.serializerOptions
-      );
+      return await response.Content.ReadExpectedToBeNonEmptyFromJsonAsync<Person[]>();
     }
     
     
     throw new DataRetrievingFailedException(
-      $"Failed to retrieve people selection.\n{ response.ReasonPhrase }"
+      "Failed to retrieve people.", 
+      response,
+      await DataRetrievingFailedException.TryToExtractResponseDataForLogging(response)
+    );
+    
+  }
+  
+  public override async System.Threading.Tasks.Task<SelectionRetrieving.ResponseData> RetrieveSelection(
+    SelectionRetrieving.RequestParameters? requestParameters
+  )
+  {
+    
+    HttpResponseMessage response = 
+      
+        await this.HTTP_Client.GetAsync(
+          URI_Builder.Build(
+            new URI_Builder.SourceData
+            {
+              origin = ClientToFrontServerConnection.ORIGIN,
+              path = PeopleTransactions.RetrievingOfSelection.URN_PATH,
+              queryParameters = 
+                  new Dictionary<string, object>().
+                      SetPairIfValueIsNotNull(
+                        PeopleTransactions.RetrievingOfSelection.QueryParameters.searchingByFullOrPartialNameOrItsSpell, 
+                        requestParameters?.SearchingByFullOrPartialNameOrItsSpell
+                      )
+            }
+          )
+        );
+    
+    if (response.IsSuccessStatusCode)
+    {
+      return await response.Content.ReadExpectedToBeNonEmptyFromJsonAsync<PersonGateway.SelectionRetrieving.ResponseData>();
+    }
+    
+    
+    throw new DataRetrievingFailedException(
+      "Failed to retrieve people selection.", 
+      response,
+      await DataRetrievingFailedException.TryToExtractResponseDataForLogging(response)
     );
     
   }
@@ -77,31 +83,34 @@ public class PersonHTTP_ClientGateway : PersonGateway
   public override async System.Threading.Tasks.Task<Person> Add(Adding.RequestData requestData)
   {
     
-    HttpResponseMessage response = await this.HTTP_Client.PostAsync(
-      URI_Builder.Build(
-        new URI_Builder.SourceData
-        {
-          origin = ClientToFrontServerConnection.ORIGIN,
-          path = PeopleTransactions.Adding.URN_PATH
-        }
-      ),
-      new StringContent(
-        JsonSerializer.Serialize(requestData, this.serializerOptions),
-        Encoding.UTF8,
-        "application/json"
-      )
-    );
+    HttpResponseMessage response = 
+      
+        await this.HTTP_Client.PostAsync(
+          URI_Builder.Build(
+            new URI_Builder.SourceData
+            {
+              origin = ClientToFrontServerConnection.ORIGIN,
+              path = PeopleTransactions.Adding.URN_PATH
+            }
+          ),
+          new StringContent(
+            JsonSerializer.Serialize(requestData, this.serializerOptions),
+            Encoding.UTF8,
+            "application/json"
+          )
+        );
 
     if (response.IsSuccessStatusCode)
     {
-      return JsonSerializer.Deserialize<Person>(
-        await response.Content.ReadAsStringAsync(),
-        this.serializerOptions
-      );
+      return await response.Content.ReadExpectedToBeNonEmptyFromJsonAsync<Person>();
     }
     
     
-    throw new DataRetrievingFailedException($"Failed add the new person.\n{ response.ReasonPhrase }");
+    throw new DataSubmittingFailedException(
+      "Failed add the new person.",
+      response,
+      await DataSubmittingFailedException.TryToExtractResponseDataForLogging(response)
+    );
     
   }
   
@@ -112,31 +121,33 @@ public class PersonHTTP_ClientGateway : PersonGateway
   )
   {
     
-    HttpResponseMessage response = await this.HTTP_Client.PutAsync(
-      URI_Builder.Build(
-        new URI_Builder.SourceData
-        {
-          origin = ClientToFrontServerConnection.ORIGIN,
-          path = PeopleTransactions.Updating.URN_PATH
-        }
-      ),
-      new StringContent(
-        JsonSerializer.Serialize(requestData, this.serializerOptions),
-        Encoding.UTF8,
-        "application/json"
-      )
-    );
+    HttpResponseMessage response = 
+      
+        await this.HTTP_Client.PutAsync(
+          URI_Builder.Build(
+            new URI_Builder.SourceData
+            {
+              origin = ClientToFrontServerConnection.ORIGIN,
+              path = PeopleTransactions.Updating.URN_PATH
+            }
+          ),
+          new StringContent(
+            JsonSerializer.Serialize(requestData, this.serializerOptions),
+            Encoding.UTF8,
+            "application/json"
+          )
+        );
     
     if (response.IsSuccessStatusCode)
     {
-      return JsonSerializer.Deserialize<CommonSolution.Entities.Person>(
-        await response.Content.ReadAsStringAsync(),
-        this.serializerOptions
-      );
+      return await response.Content.ReadExpectedToBeNonEmptyFromJsonAsync<CommonSolution.Entities.Person>();
     }
+
     
-    throw new DataRetrievingFailedException(
-      $"Failed to update the person with ID \"{ requestData.ID }\".\n{ response.ReasonPhrase }"
+    throw new DataSubmittingFailedException(
+      "Failed to update the person with ID \"{ requestData.ID }\".",
+      response,
+      await DataSubmittingFailedException.TryToExtractResponseDataForLogging(response)
     );
     
   }
@@ -145,17 +156,30 @@ public class PersonHTTP_ClientGateway : PersonGateway
   /* ━━━ Delete ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
   public override async System.Threading.Tasks.Task Delete(string targetPersonID)
   {
-    await this.HTTP_Client.DeleteAsync(
-      new Uri(
-        URI_Builder.Build(
-          new URI_Builder.SourceData
-          {
-            origin = ClientToFrontServerConnection.ORIGIN,
-            path = PeopleTransactions.Deleting.buildURN(targetPersonID)
-          }
-        )
-      )
-    );
+    
+    HttpResponseMessage response =
+    
+        await this.HTTP_Client.DeleteAsync(
+          URI_Builder.Build(
+            new URI_Builder.SourceData
+            {
+              origin = ClientToFrontServerConnection.ORIGIN,
+              path = PeopleTransactions.Deleting.buildURN(targetPersonID)
+            }
+          )
+        );
+
+    if (!response.IsSuccessStatusCode) 
+    {
+      
+      throw new DataSubmittingFailedException(
+        $"Failed to delete person with ID \"{ targetPersonID }\".",
+        response,
+        await DataSubmittingFailedException.TryToExtractResponseDataForLogging(response)
+      );
+      
+    }
+    
   }
-  
+
 }

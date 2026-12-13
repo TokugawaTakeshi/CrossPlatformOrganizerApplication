@@ -1,0 +1,25 @@
+﻿@page "/PeopleManagement"
+
+@using Client.SharedGUI_Components.Managers.Person
+@using Client.SharedGUI_Components.Viewers.People
+@using YamatoDaiwa.Frontend.Helpers
+
+
+<div class="PeopleManagementPage-SpecificContent MainLayout-SpecificContentFillingElement">
+  
+  <PeopleViewer 
+    class="PeopleManagementPage-PeopleViewer"
+    onClickPersonAddingButtonEventHandler=@onClickStartingOfNewPersonInputtingButton
+  />
+  
+  <PersonManager
+    class=@CSS_Class.Join("PeopleManagementPage-PersonManager", personManagerAdditionalCSS_Class)
+    activationGuidance=@localization.personManagerActivationGuidance
+    targetPerson=@activePerson
+    onInputtingDataOfNewPersonCompleteEventHandler=@onNewPersonInputtingCompleted
+    onExistingPersonEditingCompleteEventHandler=@onExistingPersonEditingCompleted
+    onDeletePersonEventHandler=@onDeletePerson
+    @ref=@personManager
+  />
+  
+</div>

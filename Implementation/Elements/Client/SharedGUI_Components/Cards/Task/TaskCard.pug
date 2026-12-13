@@ -1,0 +1,122 @@
+mixin TaskCard(properties)
+
+  -
+
+    const {
+      
+      /** @type { Task } */
+      task,
+      
+      /** @type { string } */
+      rootElementTag = "div",
+      
+      /** @type { boolean } */
+      disabled = false
+      
+    } = properties;
+
+    if (rootElementTag === "a") {
+      throw new Error(
+        "The \"a\" can not be the root element of \"TaskCard\" component because it has the internal links while " +
+          "the nested links are not allowed by HTML5 standard."
+      )
+    }
+
+    
+  #{ rootElementTag }.TaskCard&attributes(attributes)(
+    tabindex="0"
+    class=(disabled ? "TaskCard__DisabledState" : null)
+  )
+
+    span.TaskCard-Checkbox(
+      role="checkbox"
+      aria-checked= String(task.isComplete)
+      tabindex="0"
+    )
+    
+      if task.isComplete
+        
+        +Checkbox__Checked--YDF_Icon.TaskCard-Checkbox-Icon
+        
+      else
+
+        +Checkbox__Unchecked--YDF_Icon.TaskCard-Checkbox-Icon
+
+    .TaskCard-Title= task.title
+
+    -
+      
+      /**
+       * @type {
+       *   Readonly<{
+       *     [ 
+       *       keys in
+       *         "deadlineDateTime" |
+       *         "deadlineDate" |
+       *         "associatedDate" |
+       *         "priority"
+       *     ]: boolean;
+       *   }>
+       * }
+        * */
+      const badgesFlags = {
+        deadlineDateTime: YDF.isNeitherUndefinedNorNull(task.deadlineDateTime),
+        deadlineDate: YDF.isNeitherUndefinedNorNull(task.deadlineDate),
+        associatedDate: task.areStartingAndEndingDatesAreDefinedAndEven,
+        priority: YDF.isNeitherUndefinedNorNull(task.priority)
+      };
+      
+    if Object.values(badgesFlags).includes(true)
+
+      .TaskCard-BadgesFlow
+      
+        if badgesFlags.deadlineDateTime
+    
+          +Badge--YDF({
+            keyLabel: "Deadline",
+            valueLabel: new Date(task.deadlineDateTime).toLocaleString(),
+            decorativeVariation: task.hasDeadlineDefinedAndExpired ? 
+                Badge__YDF.DecorativeVariations.veryCatchyBright : Badge__YDF.DecorativeVariations.catchyBright 
+          }): +Calendar__Time--YDF_Icon.Badge--YDF-SVG_Icon
+      
+        if badgesFlags.deadlineDate
+
+          +Badge--YDF({
+            keyLabel: "Deadline",
+            valueLabel: new Date(task.deadlineDate).toLocaleDateString(),
+            decorativeVariation: task.hasDeadlineDefinedAndExpired ? 
+                Badge__YDF.DecorativeVariations.veryCatchyBright : Badge__YDF.DecorativeVariations.catchyBright
+          }): +Calendar__Time--YDF_Icon.Badge--YDF-SVG_Icon
+      
+        if badgesFlags.associatedDate
+
+          - 
+            /** @type { string } */
+            const formattedLocalDate = new Date(task.startingDate ?? task.startingDateTime).toLocaleDateString();
+          
+          +Badge--YDF({
+            keyLabel: "Date",
+            valueLabel: formattedLocalDate,
+            decorativeVariation: Badge__YDF.DecorativeVariations.catchyBright
+          }): +Calendar--YDF_Icon.Badge--YDF-SVG_Icon
+      
+        if badgesFlags.priority
+
+          +Badge--YDF({
+            keyLabel: "Priority",
+            valueLabel: String(task.priority),
+            decorativeVariation: (() => {
+              switch (task.priority) {
+                case 1: return Badge__YDF.DecorativeVariations.veryCatchyBright
+                case 2: return Badge__YDF.DecorativeVariations.catchyBright
+                default: return Badge__YDF.DecorativeVariations.modestlyCatchyBright
+              }
+            })()
+          })
+
+    if task.description
+
+      p.TaskCard-Description= task.description
+
+
+include LoadingPlaceholder/TaskCardLoadingPlaceholder.static.pug

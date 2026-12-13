@@ -1,0 +1,140 @@
+@using Person = CommonSolution.Entities.Person
+
+@using Client.SharedState
+
+@using Client.SharedGUI_Components.Cards.Person.LoadingPlaceholder
+@using Client.SharedGUI_Components.Cards.Person
+
+@using YamatoDaiwa.Frontend.GUI_Components.AdmonitionBlock
+@using YamatoDaiwa.Frontend.GUI_Components.Controls.Buttons.Plain;
+@using FrontEndFramework.Components.Controls.SearchBox
+@using FrontEndFramework.SVG_Icons.Person
+@using YamatoDaiwa.CSharpExtensions
+@using YamatoDaiwa.Frontend.Helpers
+
+
+<div
+  class=@ElementClassAttribute.Generate("PeopleViewer", rootElementHTML_Attributes)
+  @attributes=@rootElementHTML_Attributes?.DeleteOnePairFromSwallowCopy("class").UpdatedDictionary
+>
+
+  <div class="PeopleViewer-TopActionBar">
+  
+    <SearchBox
+      placeholder=@localization.searchBox.placeholder
+      accessibilityGuidance=@localization.searchBox.accessibilityGuidance
+      mustSynchronizeDisplayingSearchRequestWith=@PeopleSharedState.searchingByFullOrPartialNameOrItsSpell
+      onNewSearchRequestEventHandler=@onNewPersonSearchingRequestByFullOrPartialNameOrItsSpellHasBeenEmitted
+      disabled=@mustDisableSearchBox
+      class="PeopleViewer-TopActionBar-SearchBox"
+    />
+    
+    <Button
+      label=@localization.buttons.personAdding.label
+      onClick=@onClickPersonAddingButton
+      class="PeopleViewer-TopActionBar-ButtonForWideContainers"
+    >
+      <PrependedSVG_Icon>
+        <PersonIcon__Plus class="Button--YDF-SVG_Icon" />  
+      </PrependedSVG_Icon>
+    </Button>
+    
+  </div>
+  
+  
+  @if (PeopleSharedState.isPeopleRetrievingInProgressOrNotStartedYet)
+  {
+    <div class="PeopleViewer-CardsFlow">
+      @for (uint cardNumber = 0; cardNumber < LOADING_PLACEHOLDER_CARDS_COUNT; cardNumber++)
+      {
+        <PersonCardLoadingPlaceholder/>
+      }
+    </div>  
+  }
+  
+  else if (PeopleSharedState.hasPeopleSelectionRetrievingErrorOccurred)
+  {
+    <AdmonitionBlock
+      title=@localization.errors.peopleRetrieving.title
+      decorativeVariation=@AdmonitionBlock.StandardDecorativeVariations.error
+      hasDefaultSVG_Icon
+      class="TasksManager-AdmonitionBlock"
+    >
+
+      <p>@(localization.errors.peopleRetrieving.description)</p>
+      
+      <Button
+        label=@localization.buttons.retryingOfDataRetrieving.label
+        onClick=@onClickPeopleSelectionRetrievingRetryingButton
+        class="AdmonitionBlock--YDF-CenteredButton"
+      />
+      
+    </AdmonitionBlock>
+  }
+  
+  else if (PeopleSharedState.totalPeopleCountInDataSource == 0)
+  {
+    <AdmonitionBlock
+      decorativeVariation=@AdmonitionBlock.StandardDecorativeVariations.guidance
+      hasDefaultSVG_Icon
+      class="TasksManager-AdmonitionBlock"
+    >
+
+      <p>@(localization.guidances.noItemsAvailable)</p>
+      
+      <Button
+        label=@localization.buttons.immediateAddingOfFirstPerson.label
+        onClick=@onClickPersonAddingButton
+        class="AdmonitionBlock--YDF-CenteredButton"
+      />
+      
+    </AdmonitionBlock>
+  }
+  
+  else if (PeopleSharedState.totalPeopleCountInSelection == 0)
+  {
+    <AdmonitionBlock
+      decorativeVariation=@AdmonitionBlock.StandardDecorativeVariations.guidance
+      hasDefaultSVG_Icon
+      class="TasksManager-AdmonitionBlock"
+    >
+
+      <p>@(localization.guidances.noItemsFound)</p>
+      
+      <Button
+        label=@localization.buttons.resettingOfFiltering.label
+        onClick=@onClickFilteringResettingButton
+        class="AdmonitionBlock--YDF-CenteredButton"
+      />
+      
+    </AdmonitionBlock>
+  }
+  
+  else
+  {
+    <ul class="PeopleViewer-CardsFlow">
+      @foreach (Person person in PeopleSharedState.peopleSelection)
+      {
+        <PersonCard 
+          targetPerson=@person
+          rootElementTag="li"
+          onRootElementClickedEventHandler=@onSelectPerson
+        />
+      }
+    </ul>
+  }
+  
+  <div class="PeopleViewer-BottomActionBarForNarrowContainers">
+
+    <Button
+      label=@localization.buttons.personAdding.label
+      onClick=@onClickPersonAddingButton
+    >
+      <PrependedSVG_Icon>
+        <PersonIcon__Plus class="Button--YDF-SVG_Icon" />  
+      </PrependedSVG_Icon>
+    </Button>
+  
+  </div>
+  
+</div>

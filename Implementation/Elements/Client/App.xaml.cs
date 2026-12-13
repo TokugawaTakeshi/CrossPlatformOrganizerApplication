@@ -1,10 +1,9 @@
 ﻿using Client.Data.FromServer;
-using Client.LocalDataBase;
-
 using EntityFramework;
 using MockDataSource.Gateways;
 
 using System.Diagnostics;
+using Client.Data;
 using YamatoDaiwa.CSharpExtensions.DataMocking;
 
 
@@ -24,9 +23,8 @@ public partial class App : Application
         gateways = new ClientDependencies.Gateways
         {
           Person = new PersonMockGateway(),
-          Task = new TaskHTTP_ClientGateway()
-          // Task = new TaskMockGateway()
-          // Task = new TaskHTTP_ClientGateway()
+          Task = new TaskHTTP_ClientGateway(),
+          TaskCustomFolder = new TaskCustomFolderHTTP_ClientGateway()
         }
       }
     );

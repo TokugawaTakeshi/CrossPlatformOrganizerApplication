@@ -1,0 +1,85 @@
+mixin PersonCard(properties)
+
+  -
+
+    const {
+      
+      /** @type { Person } */
+      person,
+      
+      /** @type { string } */
+      rootElementTag = "div",
+      
+      /** @type { boolean } */
+      disabled = false
+      
+    } = properties;
+    
+    if (rootElementTag === "a") {
+      throw new Error(
+        "The \"a\" can not be the root element of \"PersonCard\" component because it has the internal links while " +
+            "the nested links are not allowed by HTML5 standard."
+      )
+    }
+    
+    /** @type { string } */
+    const fullName = `${ person.familyName }${ person.givenName ?? "" }`
+
+
+  #{ rootElementTag }.PersonCard&attributes(attributes)(
+    tabindex="0"
+    class=(disabled ? "TaskCard__DisabledState" : null)
+  )
+
+    if person.avatarURI
+    
+      img.PersonCard-Avatar(
+        src=person.avatarURI
+        alt=`The photo of ${ fullName }`
+      )
+    
+    else
+
+      .PersonCard-AvatarPlaceholder
+      
+        case person.gender
+          
+          when $$BusinessRules.Genders.Male
+            +Person__Male--YDF_Icon.PersonCard-AvatarPlaceholder-Icon
+            
+          when $$BusinessRules.Genders.Female
+            +Person__Female--YDF_Icon.PersonCard-AvatarPlaceholder-Icon
+            
+          default
+            +Person--YDF_Icon.PersonCard-AvatarPlaceholder-Icon
+    
+    dl.PersonCard-Metadata
+    
+      dt.PersonCard-Metadata-Key.PersonCard-Metadata-Key__VisuallyHidden Name
+      dd.PersonCard-Metadata-Value.PersonCard-Metadata-Value__OfficialName= fullName
+      
+      if person.familyNameSpell || person.givenNameSpell
+        dt.PersonCard-Metadata-Key.PersonCard-Metadata-Key__VisuallyHidden Name Spell
+        dd.PersonCard-Metadata-Value.PersonCard-Metadata-Value__OfficialNameSpell
+          | #{ YDF.nullToEmptyString(person.familyNameSpell) }#{ YDF.nullToEmptyString(person.givenNameSpell) }
+      
+      if person.emailAddress
+        dt.PersonCard-Metadata-Key.PersonCard-Metadata-Key__Email
+          +Mail__Filled--YDF_Icon.PersonCard-Metadata-Key-Icon
+          span.PersonCard-Metadata-Key-Label Email Address
+        dd.PersonCard-Metadata-Value.PersonCard-Metadata-Value__Email
+          a.PersonCard-Link(
+            href=`mailto:${ person.emailAddress }`
+          )= person.emailAddress
+        
+      if person.phoneNumber__digitsOnly
+        dt.PersonCard-Metadata-Key.PersonCard-Metadata-Key__Phone
+          +Phone__Filled--YDF_Icon.PersonCard-Metadata-Key-Icon
+          span.PersonCard-Metadata-Key-Label Phone Number
+        dd.PersonCard-Metadata-Value.PersonCard-Metadata-Value__Phone
+          a.PersonCard-Link(
+            href=`tel:${ person.phoneNumber__digitsOnly }`
+          )= formatJapanesePhoneNumber(person.phoneNumber__digitsOnly)
+
+      
+include LoadingPlaceholder/PersonCardLoadingPlaceholder.static.pug

@@ -1,4 +1,4 @@
-﻿using CommonSolution.Fundamentals;
+﻿using CommonSolution.General;
 using Person = CommonSolution.Entities.Person;
 
 
@@ -113,6 +113,6 @@ public abstract class PersonGateway
   }
   
   /* ━━━ Deleting ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-  public abstract Task Delete(string targetPersonID);
+  public abstract System.Threading.Tasks.Task Delete(string targetPersonID);
   
 }
